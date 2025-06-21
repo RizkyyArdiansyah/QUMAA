@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Upload, Send, Bot, User, Home, ArrowLeft, Copy, Edit, Link, Paperclip, Youtube, Trash2 } from 'lucide-react';
+import { X, Upload, Send, Bot, User, Home, ArrowLeft, Copy, Edit, Link, Paperclip, Youtube, Trash2, Info } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import ModalKonfirmasi from '../components/confirmModal';
@@ -229,7 +229,7 @@ export default function Consultation() {
 
   const YoutubePopup = () => (
     <div className="mb-1 flex items-center justify-center">
-      <div className="rounded-2xl p-6 w-auto lg:w-[60%] mx-auto bg-blue-50 shadow-xl">
+      <div className="rounded-2xl p-6 w-auto mx-auto bg-blue-50 shadow-xl">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
             <div className="p-2 bg-red-500 rounded-full">
@@ -238,6 +238,10 @@ export default function Consultation() {
               </div>
             </div>
             <h3 className="text-sm font-semibold text-gray-700">Add YouTube Video</h3>
+            <div className="flex ml-3 justify-center items-center bg-blue-500 px-3 py-1 rounded-2xl text-xs animate-bounce">
+              <Info className='text-white w-3 h-3' />
+              <p className='ml-2 text-white'>Durasi maksimal 4 menit</p>
+            </div>
           </div>
           <button
             onClick={() => {
@@ -250,7 +254,7 @@ export default function Consultation() {
             <X className="w-5 h-5 text-gray-500" />
           </button>
         </div>
-        <div className="flex w-full gap-x-2 items-center">
+        <div className="flex w-auto gap-x-2 items-center">
           <div className="">
             <input
               type="url"
@@ -298,7 +302,7 @@ export default function Consultation() {
             </p></div>
           <button
             onClick={() => setIsModalOpen(true)}
-            className="p-2 rounded-lg hover:bg-red-500 hover:text-white transition-colors cursor-pointer"
+            className="p-2 rounded-lg hover:bg-red-custom hover:text-white transition-colors cursor-pointer"
           >
             <Trash2 className="w-5 h-5" />
           </button>
