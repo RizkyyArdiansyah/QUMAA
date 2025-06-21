@@ -228,52 +228,52 @@ export default function Consultation() {
   };
 
   const YoutubePopup = () => (
-    <div className="mb-1 flex items-center justify-center">
-      <div className="rounded-2xl p-6 w-auto mx-auto bg-blue-50 shadow-xl">
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center space-x-2">
-            <div className="p-2 bg-red-500 rounded-full">
+    <div className="mb-1 flex items-center justify-center px-4">
+      <div className="rounded-2xl p-4 md:p-6 w-full max-w-2xl mx-auto bg-blue-50 shadow-xl">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center space-x-2 flex-1 min-w-0">
+            <div className="p-2 bg-red-500 rounded-full flex-shrink-0">
               <div className="w-4 h-4 rounded flex items-center justify-center">
-                <Youtube className='text-white' />
+                <Youtube className='text-white w-3 h-3' />
               </div>
             </div>
-            <h3 className="text-sm font-semibold text-gray-700">Add YouTube Video</h3>
-            <div className="md:flex hidden ml-3 justify-center items-center bg-blue-custom px-3 py-1 rounded-2xl text-xs animate-pulse">
-              <Info className='text-white w-3 h-3' />
-              <p className='ml-2 text-white'>Durasi maksimal 4 menit</p>
+            <h3 className="text-sm font-semibold text-gray-700 truncate">Add YouTube Video</h3>
+            <div className="hidden md:flex justify-center items-center ml-3 bg-white px-3 py-1 rounded-md text-sm shadow-sm border-l-4 border-r-4 border-l-blue-500 border-r-blue-500 hover:shadow-md transition-all duration-200 w-52 animate-pulse">
+              <Info className='text-blue-500 w-4 h-4 flex-shrink-0' />
+              <p className='ml-2 text-xs text-blue-500 font-medium'>Durasi maksimal 4 menit</p>
             </div>
           </div>
           <button
             onClick={() => {
               setIsYoutubePopupOpen(false);
               setYoutubeUrl('');
-              setMaterialSource('');
             }}
-            className="p-1 hover:bg-gray-100 rounded-full transition-colors cursor-pointer"
+            className="p-1 hover:bg-gray-100 rounded-full transition-colors cursor-pointer flex-shrink-0 ml-2"
           >
             <X className="w-5 h-5 text-gray-500" />
           </button>
         </div>
-        <div className="md:hidden flex justify-start items-center bg-blue-custom px-3 py-1 rounded-2xl text-xs w-50 mb-2 animate-pulse">
-          <Info className='text-white w-3 h-3' />
-          <p className='ml-2 text-white'>Durasi maksimal 4 menit</p>
+
+        <div className="md:hidden flex justify-start items-center bg-white px-3 py-1 rounded-md text-sm mb-3 shadow-sm border-l-4 border-r-4 border-l-blue-500 border-r-blue-500 hover:shadow-md transition-all duration-200 w-52 animate-pulse">
+          <Info className='text-blue-500 w-4 h-4 flex-shrink-0' />
+          <p className='ml-2 text-xs text-blue-500 font-medium'>Durasi maksimal 4 menit</p>
         </div>
-        <div className="flex w-auto gap-x-2 items-center">
-          <div className="">
+
+        <div className="flex flex-row gap-2 items-stretch sm:items-center">
+          <div className="flex-1">
             <input
               type="url"
               placeholder="Paste YouTube URL here..."
               value={youtubeUrl}
               onChange={(e) => setYoutubeUrl(e.target.value)}
-              className="w-auto md:w-[36rem] px-4 py-2 border border-gray-300 text-sm rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-300 text-xs rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               autoFocus
             />
           </div>
-
           <button
             onClick={handleProcessMaterials}
             disabled={isProcessing || !youtubeUrl.trim()}
-            className="bg-gradient-to-l from-sky-500 via-sky-600 to-cyan-500 text-white px-4 text-sm py-2 rounded-xl hover:outline-2 outline-blue-custom disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium cursor-pointer"
+            className="bg-gradient-to-l from-sky-500 via-sky-600 to-cyan-500 text-white px-4 text-sm py-2 rounded-xl hover:outline-2 outline-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium cursor-pointer flex-shrink-0"
           >
             {isProcessing ? 'Processing..' : 'Proses'}
           </button>
