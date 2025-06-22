@@ -31,7 +31,9 @@ export const GenerateProvider = ({ children }) => {
                 params: { id: extractYouTubeId(youtubeUrl) },
                 headers: {
                     'X-RapidAPI-Key': `${API_KEY}`,
-                    'X-RapidAPI-Host': 'youtube-mp36.p.rapidapi.com'
+                    'X-RapidAPI-Host': 'youtube-mp36.p.rapidapi.com',
+                    'sec-ch-ua-mobile': '?1',
+                    'sec-ch-ua-platform': '"Android"'
                 },
                 timeout: 180000,
             });
@@ -48,13 +50,13 @@ export const GenerateProvider = ({ children }) => {
                 const mp3File = new File([mp3Blob], `youtube_audio_${Date.now()}.mp3`, {
                     type: 'audio/mpeg'
                 });
-                const fileSizeMB = (mp3File.size / (1024 * 1024)).toFixed(2);
-                console.log(`Ukuran file MP3: ${fileSizeMB} MB`);
+                // const fileSizeMB = (mp3File.size / (1024 * 1024)).toFixed(2);
+                // console.log(`Ukuran file MP3: ${fileSizeMB} MB`);
 
-                toast.success('URL berhasil diproses');
+                toast.success('Video berhasil diproses');
                 return mp3File;
             } else {
-                throw new Error('Gagal memproses URL');
+                throw new Error('Video tidak bisa diproses. Coba gunakan video lain.');
             }
 
         } catch (error) {

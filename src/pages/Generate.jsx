@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Upload, Youtube, File, X, Download, ArrowLeft, Copy, Sparkles, Link, Info} from 'lucide-react';
+import { Upload, Youtube, File, X, Download, ArrowLeft, Copy, Sparkles, Link, Info, BadgeCheck } from 'lucide-react';
 import jsPDF from 'jspdf';
 import { toast } from 'react-toastify';
 import { useGenerate } from '../contexts/GenerateContext';
@@ -484,8 +484,8 @@ const GeneratePage = () => {
                                         </label>
                                         <div
                                             className={`relative border-2 border-dashed rounded-xl p-6 transition-all duration-200 cursor-pointer ${dragActive
-                                                    ? 'border-blue-400 bg-blue-50'
-                                                    : 'border-gray-300 hover:border-gray-400'
+                                                ? 'border-blue-400 bg-blue-50'
+                                                : 'border-gray-300 hover:border-gray-400'
                                                 }`}
                                             onDragEnter={handleDrag}
                                             onDragLeave={handleDrag}
@@ -567,14 +567,14 @@ const GeneratePage = () => {
                                     {/* Subject Input */}
                                     <div className='flex-1'>
                                         <label className="flex items-center space-x-2 text-sm font-medium text-gray-700 mb-2 sm:mb-3">
-                                            <span>Pelajaran</span>
+                                            <span>Topik Pelajaran</span>
                                         </label>
                                         <input
                                             type="text"
                                             value={subject}
                                             onChange={(e) => setSubject(e.target.value)}
-                                            placeholder="Matematika, IPA"
-                                            className="text-xs sm:text-sm w-full px-3 sm:px-4 py-3 sm:py-4 border border-gray-400 rounded-xl focus:ring-2 focus:ring-slate-950/90 focus:border-transparent outline-none transition-all duration-200"
+                                            placeholder="Faktorial, Momentum, Energi Kinetik ..."
+                                            className="text-xs w-full px-3 sm:px-4 py-3 sm:py-4 border border-gray-400 rounded-xl focus:ring-2 focus:ring-slate-950/90 focus:border-transparent outline-none transition-all duration-200"
                                         />
                                     </div>
 
@@ -587,7 +587,7 @@ const GeneratePage = () => {
                                             value={questionLevel}
                                             onChange={(e) => setQuestionLevel(e.target.value)}
                                             placeholder="Easy"
-                                            className="text-xs sm:text-sm w-full px-3 sm:px-4 py-3 sm:py-4 border border-gray-400 rounded-xl focus:ring-2 focus:ring-slate-950/90 focus:border-transparent outline-none transition-all duration-200"
+                                            className="text-xs w-full px-3 sm:px-4 py-3 sm:py-4 border border-gray-400 rounded-xl focus:ring-2 focus:ring-slate-950/90 focus:border-transparent outline-none transition-all duration-200"
                                         >
                                             {questionLevels.map((type) => (
                                                 <option key={type.value} value={type.value}>
@@ -607,7 +607,7 @@ const GeneratePage = () => {
                                         <select
                                             value={questionType}
                                             onChange={(e) => setQuestionType(e.target.value)}
-                                            className="text-xs sm:text-sm w-full px-3 sm:px-4 py-3 sm:py-4 border border-gray-400 rounded-xl focus:ring-2 focus:ring-slate-950/90 focus:border-transparent outline-none transition-all duration-200 bg-white"
+                                            className="text-xs w-full px-3 sm:px-4 py-3 sm:py-4 border border-gray-400 rounded-xl focus:ring-2 focus:ring-slate-950/90 focus:border-transparent outline-none transition-all duration-200 bg-white"
                                         >
                                             {questionTypes.map((type) => (
                                                 <option key={type.value} value={type.value}>
@@ -629,7 +629,7 @@ const GeneratePage = () => {
                                                 placeholder='Maks 50 soal'
                                                 value={questionCount}
                                                 onChange={(e) => setQuestionCount(Math.max(1, parseInt(e.target.value) || 1))}
-                                                className="cursor-pointer text-xs sm:text-sm h-12 sm:h-14 flex-1 px-3 sm:px-4 py-3 border border-gray-400 rounded-xl focus:ring-2 focus:ring-slate-950/90 focus:border-transparent outline-none transition-all duration-200"
+                                                className="cursor-pointer text-xs h-12 sm:h-14 flex-1 px-3 sm:px-4 py-3 border border-gray-400 rounded-xl focus:ring-2 focus:ring-slate-950/90 focus:border-transparent outline-none transition-all duration-200"
                                             />
                                         </div>
                                     </div>
@@ -749,9 +749,10 @@ const GeneratePage = () => {
                                     )}
 
                                     {/* Content preview */}
-                                    <div className="relative group p-3 sm:p-4 rounded-xl bg-gray-100 border border-gray-200 h-auto overflow-y-auto max-h-64 sm:max-h-80 lg:max-h-96">
-                                        {/* Tombol Copy muncul saat hover */}
-                                        <div className="flex flow-row justify-center items-center font-medium absolute top-2 sm:top-3 right-2 sm:right-3 transition-opacity duration-300 px-2 sm:px-3 py-1 bg-blue-custom text-white text-xs rounded hover:bg-sky-500 active:scale-105">
+                                    {/* Enhanced Content preview with individual question cards */}
+                                    <div className="relative group p-3 sm:p-4 rounded-xl bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-200 h-auto overflow-y-auto max-h-64 sm:max-h-80 lg:max-h-96">
+                                        {/* Copy button */}
+                                        <div className="flex flow-row justify-center items-center font-medium absolute top-2 sm:top-3 right-2 sm:right-3 transition-all duration-300 px-2 sm:px-3 py-1 bg-blue-custom text-white text-xs rounded-lg hover:bg-sky-500 active:scale-105 shadow-sm z-10">
                                             <Copy className='w-3 h-3 mr-1' />
                                             <button
                                                 className="ml-0.5"
@@ -767,33 +768,87 @@ const GeneratePage = () => {
                                                 Salin
                                             </button>
                                         </div>
-                                        <h4 className="font-medium text-gray-800 mb-2 text-xs sm:text-sm">Preview Hasil:</h4>
-                                        <div className="text-xs sm:text-sm text-gray-600 whitespace-pre-wrap font-mono space-y-3 sm:space-y-4 select-text">
+
+                                        <h4 className="font-semibold text-gray-800 mb-4 text-sm flex items-center ml-1">
+                                            Preview Hasil
+                                            <span className="w-2 h-2 bg-blue-500 rounded-full ml-3 animate-ping"></span>
+                                        </h4>
+
+                                        <div className="space-y-4 sm:space-y-5">
                                             {Array.isArray(currentContent?.oogiv_response?.soal) ? (
                                                 currentContent.oogiv_response.soal.map((item, index) => (
-                                                    <div key={index}>
-                                                        <div className='text-slate-950 font-medium'>{item["no soal"]}. {item.pertanyaan}</div>
-
-                                                        {/* Jika soal PG */}
-                                                        {Array.isArray(item.opsi) && (
-                                                            <div className="ml-2 sm:ml-4">
-                                                                {item.opsi.map((opsi, i) => (
-                                                                    <div key={i}>{opsi}</div>
-                                                                ))}
+                                                    <div
+                                                        key={index}
+                                                        className="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden"
+                                                    >
+                                                        {/* Question Header */}
+                                                        <div className="bg-gradient-to-r from-sky-100 to-sky-200 px-4 py-4 border-b border-gray-100">
+                                                            <div className="flex items-start gap-3">
+                                                                <div className="flex-shrink-0 w-7 h-7 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-semibold">
+                                                                    {item["no soal"]}
+                                                                </div>
+                                                                <div className="flex-1 my-auto">
+                                                                    <p className="text-gray-900 font-semibold text-sm">
+                                                                        {item.pertanyaan}
+                                                                    </p>
+                                                                </div>
                                                             </div>
-                                                        )}
-                                                        <div className="text-green-600 mt-1">Jawaban: <span className='text-slate-800 font-medium'>{item.kunci_jawaban}</span></div>
+                                                        </div>
 
-                                                        {/* Jika soal Essay (tanpa opsi) */}
-                                                        {!item.opsi}
+                                                        {/* Question Content */}
+                                                        <div className="px-3 py-2">
+                                                            {/* Multiple Choice Options */}
+                                                            {Array.isArray(item.opsi) && (
+                                                                <div className="space-y-1 mb-2">
+                                                                    {item.opsi.map((opsi, i) => (
+                                                                        <div
+                                                                            key={i}
+                                                                            className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors duration-200"
+                                                                        >
+                                                                            <span className="text-gray-700 text-xs sm:text-sm flex-1">{opsi}</span>
+                                                                        </div>
+                                                                    ))}
+                                                                </div>
+                                                            )}
+
+                                                            {/* Answer Section */}
+                                                            {Array.isArray(item.opsi) ? (
+                                                                // Multiple Choice Answer Style
+                                                                <div className="flex items-center gap-2 p-4 bg-gradient-to-r from-white via-cyan-200 to-emerald-200 border border-green-200 rounded-lg my-2">
+                                                                    <div className="flex-shrink-0">
+                                                                        <BadgeCheck className='w-5 h-5 text-green-500' />
+                                                                    </div>
+                                                                    <div className="flex-1">
+                                                                        <span className="text-green-600 font-medium text-xs">Jawaban: </span>
+                                                                        <span className="text-gray-800 font-semibold text-xs">{item.kunci_jawaban}</span>
+                                                                    </div>
+                                                                </div>
+                                                            ) : (
+                                                                // Essay Answer Style
+                                                                <div className="flex items-center gap-2 p-4 bg-gradient-to-r from-white via-slate-100 to-gray-100 border border-gray-200 rounded-lg my-2">
+                                                                    <div className="flex-1">
+                                                                        <span className="text-green-600 font-medium text-sm">Jawaban: </span>
+                                                                        <span className="text-gray-800 font-medium text-sm">{item.kunci_jawaban}</span>
+                                                                    </div>
+                                                                </div>
+                                                            )}
+                                                        </div>
                                                     </div>
                                                 ))
                                             ) : (
-                                                <pre className="text-xs sm:text-sm">
-                                                    {typeof currentContent === 'string'
-                                                        ? currentContent
-                                                        : JSON.stringify(currentContent, null, 2)}
-                                                </pre>
+                                                <div className="bg-white rounded-xl border border-gray-200 p-6 text-center">
+                                                    <div className="text-gray-400 mb-2">
+                                                        <svg className="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                                        </svg>
+                                                    </div>
+                                                    <p className="text-gray-500 text-sm">Tidak ada soal untuk ditampilkan</p>
+                                                    <pre className="text-xs sm:text-sm mt-4 p-4 bg-gray-50 rounded-lg text-left overflow-auto">
+                                                        {typeof currentContent === 'string'
+                                                            ? currentContent
+                                                            : JSON.stringify(currentContent, null, 2)}
+                                                    </pre>
+                                                </div>
                                             )}
                                         </div>
                                     </div>

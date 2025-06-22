@@ -229,7 +229,7 @@ export const ConsultationProvider = ({ children }) => {
                 // 3. Jika terjadi error saat menyimpan...
                 if (storageError.name === 'QuotaExceededError') {
                     // Jika error disebabkan oleh storage penuh, lakukan fallback
-                    toast.warn('⚠️ QuotaExceededError terdeteksi. Menyimpan metadata saja sebagai fallback.');
+                    toast.warn('⚠️ Ukuran file terlalu besar !');
 
                     // Pastikan key untuk data file bersih
                     sessionStorage.removeItem('processed_files_data');

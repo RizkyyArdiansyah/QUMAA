@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Upload, Send, Bot, User, Home, ArrowLeft, Copy, Edit, Link, Paperclip, Youtube, Trash2, Info } from 'lucide-react';
+import { X, Upload, Send, Bot, User, ArrowLeft, Copy, Edit, Link, Paperclip, Youtube, Trash2, Info } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import ModalKonfirmasi from '../components/confirmModal';
@@ -297,7 +297,7 @@ export default function Consultation() {
             onClick={handleBack}
             className="lg:hidden p-2 rounded-lg hover:bg-red-500 hover:text-white transition-colors cursor-pointer"
           >
-            <Home className="w-5 h-5" />
+            <ArrowLeft className="w-5 h-5" />
           </button>
           <div className="flex flex-col text-center mx-auto">
             <h1 className="text-xl font-bold text-slate-800 lg:mb-2">QnA Materi</h1>
