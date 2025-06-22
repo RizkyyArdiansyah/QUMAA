@@ -457,6 +457,7 @@ export const ConsultationProvider = ({ children }) => {
             const response = await fetch(`${API_BASE_URL}/konsulai`, {
                 method: 'POST',
                 body: formData,
+                credentials: 'include',
                 signal: controller.signal
             });
 

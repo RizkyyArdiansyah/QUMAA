@@ -609,7 +609,7 @@ const CorrectionPage = () => {
                                             {/* Back Button */}
                                             <button
                                                 onClick={resetCorrection}
-                                                className="flex-1 px-2 py-2 md:py-3 md:px-4 rounded-xl font-semibold transition-all duration-400 bg-gray-100 hover:bg-red-custom text-gray-700 hover:text-white shadow-lg hover:shadow-xl transform hover:scale-[1.02] outline-2 outline-red-custom cursor-pointer"
+                                                className="flex-1 px-1 py-2 md:py-3 md:px-4 rounded-xl font-semibold transition-all duration-400 bg-gray-100 hover:bg-red-custom text-gray-700 hover:text-white shadow-lg hover:shadow-xl transform hover:scale-[1.02] outline-2 outline-red-custom cursor-pointer"
                                             >
                                                 <span className="text-sm sm:text-base">Kembali</span>
                                             </button>
@@ -626,10 +626,10 @@ const CorrectionPage = () => {
                                                 {isCorrecting ? (
                                                     <div className="flex items-center justify-center space-x-3">
                                                         <div className="animate-spin rounded-full h-4 w-4 sm:h-5 sm:w-5 border-b-2 border-white"></div>
-                                                        <span className='text-white text-sm sm:text-base'>Sedang Mengoreksi...</span>
+                                                        <span className='text-white text-sm'>Mengoreksi...</span>
                                                     </div>
                                                 ) : (
-                                                    <span className="text-sm sm:text-base">Koreksi Jawaban</span>
+                                                    <span className="text-sm">Koreksi Jawaban</span>
                                                 )}
                                             </button>
                                         </div>
