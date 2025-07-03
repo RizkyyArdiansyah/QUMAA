@@ -581,6 +581,7 @@ export const ConsultationProvider = ({ children }) => {
 
         const taskId = Date.now().toString();
         let botMessageId = null; // Deklarasi di luar blok try
+        let oogiv_response = null; // Variable untuk menyimpan response body
 
         try {
             // Set bot responding state
@@ -669,6 +670,9 @@ export const ConsultationProvider = ({ children }) => {
                             )
                         );
                     }
+
+                    // Set oogiv_response untuk streaming response
+                    oogiv_response = accumulatedContent;
                 } finally {
                     reader.releaseLock();
                 }
@@ -688,10 +692,14 @@ export const ConsultationProvider = ({ children }) => {
                 if (typeof data === 'string' && data.trim()) {
                     botResponseContent = data.trim();
                 } else if (data && typeof data === 'object') {
-                    botResponseContent = data.message || data.response || data.answer || JSON.stringify(data);
+                    // Prioritaskan mengambil dari key 'oogiv_response' terlebih dahulu
+                    botResponseContent = data.oogiv_response || data.message || data.response || data.answer || JSON.stringify(data);
                 } else {
                     botResponseContent = 'Maaf, tidak ada respons yang bisa ditampilkan dari server.';
                 }
+
+                // Set oogiv_response untuk non-streaming response
+                oogiv_response = botResponseContent;
 
                 // Simulate typing effect
                 const words = botResponseContent.split(' ');
@@ -712,7 +720,7 @@ export const ConsultationProvider = ({ children }) => {
                 }
             }
 
-            return { success: true };
+            return { success: true, oogiv_response };
 
         } catch (error) {
             if (error.name === 'AbortError') {
