@@ -23,7 +23,7 @@ Frontend: Vite
 
 Backend (Auth Service): Express.js
 
-Database: MySQL 8
+Database: MySQL
 
 Containerization & Orchestration: Docker
  + Docker Compose
