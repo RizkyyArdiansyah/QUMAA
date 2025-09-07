@@ -38,9 +38,8 @@ app.use(session({
     store: sessionStore,
     cookie: {
         httpOnly: true,
-        // secure: process.env.NODE_ENV === 'production',
-        secure: false,
-        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production', 
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
         maxAge: 6 * 60 * 60 * 1000
     }
 }));
